@@ -20,7 +20,7 @@
         name:
           - "{{ firewall_pkg }}"
           - "{{ web_pkg }}"
-          - "{{ ssl_pkg }}"
+          - "{{ ssl_pkg }}an"
         state: latest
 
     - name: configure web service

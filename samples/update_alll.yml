@@ -1,0 +1,23 @@
+---
+- name: update all packages
+  hosts: ws.lab.example.com
+  #gather_facts: false
+  become: true
+  
+  tasks:
+
+  - name: kernel update
+    dnf:
+     name: 'kernel-core'
+     state: latest
+    notify: reboot host
+
+  - name: dnf update
+    dnf:
+     name: '*'
+     state: latest
+
+  handlers:
+    - name: reboot host
+      reboot:
+        reboot_timeout: 100 

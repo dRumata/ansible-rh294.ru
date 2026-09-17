@@ -1,0 +1,19 @@
+---
+- name: Web server
+  hosts: serverb
+  become: true
+  roles:
+    - geerlingguy.docker
+
+  tasks:
+  - name: Copy compose files
+    copy: 
+      src: files/portainer-compose.yaml
+      dest: /home/devops/portainer-compose.yaml
+
+  - name: install portainer
+    community.docker.docker_compose_v2:
+      project_src: ./
+      files:
+        - portainer-compose.yaml
+      state: present

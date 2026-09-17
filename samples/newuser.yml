@@ -1,0 +1,12 @@
+---
+- name: newuser
+  hosts: server1
+  become: true
+
+  tasks:
+    - name: create new user
+      user:
+        name: newuser
+        state: present
+        groups: astra-admin
+        append: yes

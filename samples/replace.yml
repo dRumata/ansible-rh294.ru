@@ -1,0 +1,9 @@
+---
+- name: Replace text in a file
+  hosts: server1
+  tasks:
+    - name: Replace a string in a file
+      replace:
+        path: /etc/hosts
+        regexp: '(.+)\t]+(server[1-9])$'
+        replace: '\1 \2.astra.test \2'
