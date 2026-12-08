@@ -1,0 +1,8 @@
+---
+- name: rename hostname
+  hosts: students,!172.16.152.40
+  become: true
+  tasks:
+    - name: Rename hostname
+      hostname:
+        name: "{{ inventory_hostname }}"

@@ -1,0 +1,10 @@
+---
+- name: Add Astra domain to server hostnames
+  hosts: all
+  become: true
+  tasks:
+    - name: Add astra.test suffix to server hostnames
+      replace:
+        path: /etc/hosts
+        regexp: '^(\s*\S+\s+)(?!\S*\.astra\.test(?:\s|$))(\S*server\S*)(\s*)$'
+        replace: '\1\2.astra.test\3'

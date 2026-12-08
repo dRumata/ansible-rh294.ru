@@ -1,0 +1,17 @@
+---
+- name: install zabbix agent
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Install zabbix-agent package
+      ansible.builtin.package:
+        name: zabbix-agent
+        state: present
+
+    - name: Ensure zabbix-agent service is enabled and started
+      ansible.builtin.service:
+        name: zabbix-agent
+        state: started
+        enabled: true
+        

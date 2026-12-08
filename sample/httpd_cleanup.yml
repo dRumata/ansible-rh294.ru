@@ -1,0 +1,27 @@
+---
+- name: Remove Apache httpd packages and its directories
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Gather installed package facts
+      ansible.builtin.package_facts:
+        manager: auto
+
+    - name: Build list of installed packages matching http*
+      ansible.builtin.set_fact:
+        http_pkgs: "{{ ansible_facts.packages.keys() | select('match', '^http') | list }}"
+
+    - name: Remove all http* packages  (dnf remove http*)
+      ansible.builtin.dnf:
+        name: "{{ http_pkgs }}"
+        state: absent
+      when: http_pkgs | length > 0
+
+    - name: Remove /var/www/html and /etc/httpd  (rm -fr)
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: absent
+      loop:
+        - /var/www/html
+        - /etc/httpd

@@ -1,0 +1,11 @@
+---
+- name: Create a new user
+  hosts: all
+  become: yes
+  gather_facts: no
+  tasks:
+    - name: Add a new user
+      user:
+        name: newbie
+        state: present
+        shell: /bin/bash

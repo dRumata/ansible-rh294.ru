@@ -1,0 +1,28 @@
+---
+- name: show sample block and rescue
+  hosts: sb 
+  become: true
+  gather_facts: no
+  
+  tasks:
+    - name: restart httpd with rescue and always
+      block:
+        - name: restart httpd
+          service:
+            name: httpd
+            state: restarted
+      rescue:
+        - name: install apache rescue
+          dnf:
+        - name: install apache
+          dnf:
+            name: httpd
+        - name: always restart
+          service:
+            name: httpd
+            state: restarted
+  handlers:
+    - name: restart chrony service
+      service:
+        name: chronyd
+        state: restarted

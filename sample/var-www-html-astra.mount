@@ -1,0 +1,13 @@
+[Unit]
+Description=Mount Astra ISO image
+After=local-fs-pre.target
+Before=local-fs.target
+
+[Mount]
+What=/opt/iso/file.iso
+Where=/var/www/html/astra
+Type=iso9660
+Options=loop,ro
+
+[Install]
+WantedBy=multi-user.target
