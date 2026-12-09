@@ -1,6 +1,8 @@
 https://template.ispx.co/?mode=jinja2
+https://dewbase.com/tools/jinja2/
 
-jinja file
+
+### jinja file
 ```j2
 hostname {{ hostname }}
 {% for vlan in vlans %}
@@ -9,7 +11,7 @@ vlan {{ vlan }}
 {{ (var1 / 10) }}
 ```
 
-var file 
+### var file 
 ```yml
 hostname: myhost
 vlans:
@@ -18,6 +20,7 @@ vlans:
     - 30
 var1: 100
 ```
+
 ### Solution Explanation
 
 You have two files:
@@ -29,7 +32,7 @@ You have two files:
    - The variables defined here include `hostname`, a list of `vlans`, and a numeric variable `var1`.
    - When the Jinja template is rendered with the variables from the YAML file, it will produce an output that includes the hostname, a list of VLANs, and the result of dividing `var1` by 10.
   
-resulting output
+### Resulting output
 ```text
 hostname myhost
 vlan 10
