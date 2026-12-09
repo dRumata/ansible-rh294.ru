@@ -1,0 +1,20 @@
+---
+- name: show sample block and rescue
+  hosts: sb 
+  become: true
+  gather_facts: no
+  
+  tasks:
+    - name: remove http* from host
+      dnf:
+        name: http*
+        state: absent
+    
+    - name: remove config files
+      file:
+        path: "{{ item }}"
+        state: absent
+      loop:
+        - /etc/httpd
+        - /var/www/html
+        

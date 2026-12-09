@@ -26,3 +26,14 @@
       service:
         name: chronyd
         state: restarted
+    
+    - name: restart httpd service
+      service:
+        name: httpd
+        state: restarted
+
+    - name: check availibility of httpd service
+      url:
+        url: http://localhost
+        status_code: 200
+        
